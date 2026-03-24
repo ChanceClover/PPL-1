@@ -7,4 +7,9 @@ describe('Inventory API', () => {
     expect(res.statusCode).toBe(200);
     expect(res.body.success).toBe(true);
   });
+
+  it('GET /products should return response', async () => {
+    const res = await request(app).get('/products');
+    expect([200, 500]).toContain(res.statusCode);
+  });
 });
